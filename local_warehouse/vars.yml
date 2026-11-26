@@ -1,0 +1,4 @@
+vars:
+    digitransit_db: digitransit_dev
+    gtfs_bronze_schema: bronze_gtfs
+    gtfs_silver_schema: silver_gtfs

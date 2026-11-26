@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: gtfs
+    description: General Transit Feed Specification.
+
+    config:
+      meta:
+        external_location: "read_csv('C:/Users/carlo/local-dwh/data/gtfs/{name}.txt', all_varchar=true)"
+
+    tables:
+      - name: routes
+      - name: stops
+      - name: areas
+      - name: fare_rules
+      - name: fare_attributes
+      - name: calendar
+      - name: transfers
+      - name: stop_areas
+      - name: stop_times
