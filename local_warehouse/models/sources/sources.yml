@@ -10,11 +10,29 @@ sources:
 
     tables:
       - name: routes
+        description: >
+          Transit routes. A route is a group of trips that are displayed to riders as a single service.
       - name: stops
+        description: >
+          Stops where vehicles pick up or drop off riders. Also defines stations and station entrances.
       - name: areas
+        description: >
+          Area grouping of locations.
       - name: fare_rules
+        description: >
+          Rules to apply fares for itineraries.
       - name: fare_attributes
+        description: >
+          Fare information for a transit agency's routes.
       - name: calendar
+        description: >
+          Service dates specified using a weekly schedule with start and end dates.
       - name: transfers
+        description: >
+          Rules for making connections at transfer points between routes.
       - name: stop_areas
+        description: >
+          Rules to assign stops to areas.
       - name: stop_times
+        description: >
+          Times that a vehicle arrives at and departs from stops for each trip.

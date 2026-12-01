@@ -1,0 +1,132 @@
+models:
+  - name: t__dim_areas
+    columns:
+      - name: area_id
+        data_tests:
+          - unique
+          - not_null
+      - name: area_name
+      - name: ldts
+
+  - name: t__dim_routes
+    columns:
+      - name: route_id
+        data_tests:
+          - unique
+          - not_null
+      - name: agency_id
+      - name: route_short_name
+      - name: route_long_name
+      - name: route_desc
+      - name: route_type
+      - name: route_url
+      - name: ldts
+  
+  - name: t__dim_fare_rules
+    columns:
+      - name: fare_id
+      - name: route_id
+      - name: origin_id
+      - name: destination_id
+      - name: contains_id
+      - name: ldts
+
+  - name: t__dim_fare_attributes
+    columns:
+      - name: fare_id
+        data_tests:
+          - unique
+          - not_null
+      - name: price
+      - name: currency_type
+      - name: payment_method
+      - name: transfers
+      - name: transfer_duration
+      - name: ldts
+
+  - name: t__dim_service_calendar
+    columns:
+      - name: service_id
+        data_tests:
+          - unique
+          - not_null
+      - name: monday
+      - name: tuesday
+      - name: wednesday
+      - name: thursday
+      - name: friday
+      - name: saturday
+      - name: sunday
+      - name: start_date
+      - name: end_date
+      - name: ldts
+
+  - name: t__dim_stop_areas
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - area_id
+              - stop_id
+    columns:
+      - name: area_id
+      - name: stop_id
+      - name: ldts
+
+  - name: t__dim_stop_times
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - trip_id
+              - stop_id
+    columns:
+      - name: trip_id
+      - name: arrival_time
+      - name: departure_time
+      - name: stop_id
+      - name: stop_sequence
+      - name: stop_headsign
+      - name: pickup_type
+      - name: drop_off_type
+      - name: shape_dist_traveled
+      - name: timepoint
+      - name: ldts
+
+  - name: t__dim_stops
+    columns:
+      - name: stop_id
+        data_tests:
+          - unique
+          - not_null
+      - name: stop_code
+      - name: stop_name
+      - name: stop_desc
+      - name: stop_lat
+      - name: stop_lon
+      - name: zone_id
+      - name: stop_url
+      - name: location_type
+      - name: parent_station
+      - name: wheelchair_boarding
+      - name: platform_code
+      - name: vehicle_type
+      - name: digist
+      - name: ldts
+
+  - name: t__dim_transfers
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - from_stop_id
+              - to_stop_id
+    columns:
+      - name: from_stop_id
+        data_tests:
+          - not_null
+      - name: to_stop_id
+          - not_null
+      - name: transfer_type
+      - name: min_transfer_time
+
